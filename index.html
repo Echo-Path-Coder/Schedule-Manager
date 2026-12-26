@@ -1,0 +1,522 @@
+<html lang="en">
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Cormorant:ital,wght@0,300..700;1,300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Orbitron:wght@400..900&family=Pacifico&family=Rajdhani:wght@300;400;500;600;700&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+</head>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+
+    <div id="night_background">
+      <div id="stars"></div>
+      <div id="meteors"></div>
+    </div>
+    
+    <article>
+      <div class="page_button_group">
+      <button id="day_page_button" onclick="showScreen('day_page', 'day_page_button')" class="page_button">Day</button>
+      <span><button id="week_page_button" onclick="showScreen('week_page', 'week_page_button')" class="page_button">Week</button></span>
+      <span><button id="calendar_page_button" onclick="showScreen('year_page', 'calendar_page_button')" class="page_button">Calender</button></span>
+      </div>
+
+       <div id="options_menu">
+      <button class="reminders_button" onclick="showMenu('reminder_menu')">
+        ⋮
+      </button>
+
+      <div id="reminder_menu" class="overlay hidden">
+        <article>
+          <h1>Reminder Options</h1>
+          <button class="add_reminder_button function_button" onclick="toggleForm('reminder_form_menu', true)">Add New Reminder</button>
+        </article>
+      </div>
+    </div>
+    </article>
+    
+
+    
+
+   
+
+
+    <div id="reminder_form" class="reminder active">
+      <dialog id="reminder_form_menu" class="reminder form">
+
+        <form id="add_reminder_form">
+
+        <div class="form_group">
+        <input
+            type="text"
+            id="reminder_name"
+            name="reminder_name"
+            placeholder="Please enter the name"
+          />
+        </div>
+          <br />
+
+          <div class="date-picker-container">
+
+
+            <div class="form_group">
+    <input
+        type="text"
+        id="reminder_date"
+        name="reminder_date"
+        placeholder="Select a date"
+        readonly
+    >
+    </div>
+
+    <div id="calendar-menu" style="display: sticky;" class="calendar-menu">
+
+        <div class="calendar-header">
+
+            <button type="button" id="prev-month" class="calendar-move-button secondary">← </button>
+
+            <h3 id="calendar-month-year" class="calendar-menu-title"></h3>
+
+
+            <button type="button" id="next-month"class="calendar-move-button secondary"> →</button>
+
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+        </div>
+
+        <div id="calendar-days" class="calendar-days"></div>
+
+    </div>
+
+</div>
+
+          <br />
+
+          <div class="form_group">
+          <input
+            type="text"
+            id="reminder_time"
+            name="reminder_time"
+            placeholder="Please enter the time of day"
+            readonly
+          />
+          </div>
+
+          <div id="time-picker" class="time-picker hidden">
+
+    <div class="time-column" id="hour-column"></div>
+
+    <div class="time-column" id="minute-column"></div>
+
+    <div class="time-column" id="period-column"></div>
+
+    
+</div>
+<br>
+
+
+            <select 
+            type="text"
+            id="reminder_schedule"
+            name="reminder_schedule"
+            placeholder="Please enter the reminder schedule">
+  <option value="once">Happens Once</option>
+  <option value="daily">Daily</option>
+  <option value="weekends">Weekends</option>
+  <option value="weekdays">Weekdays</option>
+  <option value="weekly">Every 1 Week</option>
+  <option value="bi-weekly">Every 2 Weeks</option>
+  </select>
+          <div class="form_buttons">
+          <button type="button" class="exit button function_button" onclick="toggleForm('reminder_form_menu', false)">
+            Exit
+          </button>
+          <button type="button" id="add_submit_button" class="submit_button function_button" onclick="add_form_output('add_reminder_form'); toggleForm('reminder_form_menu', false);">
+            Submit
+          </button>
+          
+
+        </form>
+   
+      </dialog>
+
+
+          </form>
+        </div>
+
+
+        
+        <div id="reminder_options_menu" class="options-menu">
+          <button id="edit_reminder_button" class="function_button">Edit</button>
+          <br>
+          <button id="delete_reminder_button" class="function_button">Delete</button>
+          </div>
+        
+        
+
+
+
+
+        <dialog id="edit_reminder_menu">
+          <form id="edit_reminder_form">
+
+        <div id="edit_group" class="form_group">
+        <input
+            type="text"
+            id="reminder_name"
+            name="reminder_name"
+            placeholder="Please change the name"
+          />
+        </div>
+          <br />
+
+
+          <div class="date-picker-container">
+
+
+            <div class="form_group">
+    <input
+        type="text"
+        id="edit_reminder_date"
+        name="reminder_date"
+        placeholder="Select a date"
+    >
+    </div>
+
+    <div id="calendar-menu" class="calendar-menu">
+
+        <div class="calendar-header">
+
+            <button type="button" id="prev-month" class="calendar-move-button">← </button>
+
+            <h3 id="calendar-month-year"></h3>
+
+
+            <button type="button" id="next-month"class="calendar-move-button"> →</button>
+
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+        </div>
+
+        <div id="calendar-days" class="calendar-days"></div>
+
+    </div>
+
+</div>
+
+
+          <br />
+          <div class="form_group">
+          <input
+            type="text"
+            id="edit_reminder_time"
+            name="reminder_time"
+            placeholder="Please enter the time of day"
+          />
+          </div>
+
+
+
+          <div id="edit-time-picker" class="time-picker hidden">
+
+    <div class="time-column" id="hour-column"></div>
+
+    <div class="time-column" id="minute-column"></div>
+
+    <div class="time-column" id="period-column"></div>
+
+</div>
+
+
+          <div class="form_buttons">
+          <button type="button" class="exit button function_button" onclick="toggleForm('edit_reminder_menu', false)">
+            Exit
+          </button>
+          <button id="edit_submit_button" type="button" class="submit_button function_button" onclick="form_output('edit_reminder_form')">
+            Save
+          </button>
+          
+
+        </form>
+        </dialog>
+
+
+ </div>
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="day_page" class="date day hidden">
+      <br/>
+      <br/>
+
+      <div id="task_form" class="task active">
+
+
+      <dialog id="task_form_menu" class="task form">
+
+        <form id="add_task_form">
+
+        <div class="form_group">
+        <input
+            type="text"
+            id="task_name"
+            name="task_name"
+            placeholder="Please enter the name"
+          />
+        </div>
+          <br />
+
+          <div class="form_group">
+          <input
+            type="text"
+            id="task_time"
+            name="task_time"
+            placeholder="Please enter task time"
+            readonly
+          />
+          </div>
+
+          <div id="add-task-picker" class="time-picker hidden">
+
+    <div class="time-column" id="hour-column"></div>
+
+    <div class="time-column" id="minute-column"></div>
+
+    <div class="time-column" id="period-column"></div>
+
+    
+</div>
+  <br/>
+
+
+            <select 
+            type="text"
+            id="task_schedule"
+            name="task_schedule"
+            placeholder="Please enter the task schedule">
+  <option value="once">Happens Once</option>
+  <option value="daily">Daily</option>
+  <option value="weekends">Weekends</option>
+  <option value="weekdays">Weekdays</option>
+  <option value="weekly">Every 1 Week</option>
+  <option value="bi-weekly">Every 2 Weeks</option>
+  </select>
+          <div class="form_buttons">
+          <button type="button" class="exit button function_button" onclick="toggleForm('task_form_menu', false)">
+            Exit
+          </button>
+          <button type="button" id="add_task_button function_button" class="submit_button function_button" onclick="toggleForm('task_form_menu', false);">
+            Submit
+          </button>
+          
+
+        </form>
+   
+      </dialog>
+
+      <div id="task_options_menu" class="options-menu">
+          <button id="edit_task_button" class = "function_button">Edit</button>
+          <br>
+          <button id="delete_task_button" class = "function_button">Delete</button>
+          </div>
+
+
+<dialog id="edit_task_menu">
+          <form id="edit_task_form">
+
+        <div id="edit_group" class="form_group">
+        <input
+            type="text"
+            id="task_name"
+            name="task_name"
+            placeholder="Please change the name"
+          />
+        </div>
+          <br />
+          <div class="form_group">
+          <input
+            type="text"
+            id="edit_task_time"
+            name="task_time"
+            placeholder="Please enter the time of day"
+          />
+          </div>
+
+
+
+          <div id="edit-task-picker" class="time-picker hidden">
+
+    <div class="time-column" id="hour-column"></div>
+
+    <div class="time-column" id="minute-column"></div>
+
+    <div class="time-column" id="period-column"></div>
+
+</div>
+
+
+          <div class="form_buttons">
+          <button type="button" class="exit button function_button" onclick="toggleForm('edit_task_menu', false)">
+            Exit
+          </button>
+          <button id="task_edit_submit_button" type="button" class="submit_button function_button" onclick="form_output('edit_task_form')">
+            Save
+          </button>
+          
+
+        </form>
+
+      
+        </dialog>
+
+
+
+
+
+
+      </div>
+
+      <section class="daily-checklist">
+
+    <header class="checklist-header">
+        <h2 class="page_title">Daily Checklist</h2>
+        <p id="checklist-date" class="title_date"></p>
+    </header>
+
+    <div class="checklist-progress">
+        <div class="progress-info">
+            <span id="completed-count" class="progress-text">0 of 0 completed</span>
+            <span id="progress-percentage" class="progress-text">0%</span>
+        </div>
+
+        <progress id="task-progress" class="task-progress" value="0" max="100"></progress>
+    </div>
+
+    <div id="task-timeline">
+
+        <!-- Tasks will be generated here -->
+
+    </div>
+
+    <!-- Regular tasks -->
+<div id="display-container"></div>
+
+<!-- Daily checklist -->
+<div id="daily-container"></div>
+
+    <button type="button" id="add_task_button" class="function_button" onclick="toggleForm('task_form_menu', true)">
+        + Add Task
+    </button>
+
+</section>
+
+    </div>
+
+    <div id="week_page" class="date week active">
+      <main class="container"></main>
+
+       <header class="checklist-header">
+        <h2 class="page_title">Weekly Schedule</h2>
+    </header>
+
+      <main class="container">
+
+    <section class="schedule">
+
+        <header class="week-header">
+            <button id="prev-week" type="button" class="secondary week-scroll">←</button>
+            <h2 id="week-range" class="title_date">December 7 – 13</h2>
+            <button id="next-week" type="button" class="secondary week-scroll">→</button>
+        </header>
+
+        <div class="week-display">
+            <button class="day">
+                <span class="display-weekday" id="wday1">MON</span>
+                <strong id="day1" class="display-date">7</strong>
+            </button>
+
+            <button class="day">
+                <span id="wday2" class="display-weekday">TUE</span>
+                <strong id="day2"class="display-date">8</strong>
+            </button>
+
+            <button class="day">
+                <span id="wday3" class="display-weekday">WED</span>
+                <strong id="day3"class="display-date">9</strong>
+            </button>
+
+            <button class="day">
+                <span id="wday4"  class="display-weekday">THU</span>
+                <strong id="day4"class="display-date">10</strong>
+            </button>
+
+            <button class="day">
+                <span id="wday5" class="display-weekday">FRI</span>
+                <strong id="day5"class="display-date">11</strong>
+            </button>
+
+            <button class="day">
+                <span id="wday6" class="display-weekday">SAT</span>
+                <strong id="day6"class="display-date">12</strong>
+            </button>
+
+            <button class="day">
+                <span id="wday7" class="display-weekday">SUN</span>
+                <strong id="day7"class="display-date">13</strong>
+            </button>
+        </div>
+
+    </section>
+
+    <section id="reminder_display" class="daily-schedule">
+
+    </section>
+
+  </br>
+</br>
+</main>
+
+    </div>
+
+    <script src="app.js" defer></script>
+    <script src="task_board.js" defer></script>
+    <script src="background.js" defer></script>
+  </body>
+</html>

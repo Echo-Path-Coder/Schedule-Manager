@@ -1,0 +1,817 @@
+/* Starry night background — pure CSS, no images, no JS.
+   Four fixed layers sit behind everything:
+   nebula (body::before) < small stars (html::before) < bright stars (html::after) < shooting stars (body::after)
+   Keep body's background transparent so the layers show through. */
+
+:root {
+  --sky-top: #0a0c30;
+  --sky-bottom: #b2b0c7;
+  --glow: #1a1a66;               
+  --nebula-purple: 120, 55, 210;
+  --nebula-violet: 160, 70, 210;
+  --nebula-royal: 40, 95, 235;   
+  --nebula-sky: 70, 160, 255;
+  --nebula-ocean: 30, 120, 200;
+  --nebula-navy: 30, 55, 170;
+  --nebula-strength: 1;        
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(19, 17, 109, 0.3), transparent 90%),
+    radial-gradient(circle at 30% 20%, rgba(0, 0, 0, 0.3), transparent 80%),
+    radial-gradient(circle at 30% 20%, rgba(72, 24, 123, 0.3), transparent 70%),
+    radial-gradient(circle at 30% 20%, rgba(26, 1, 31, 0.3), transparent 60%),
+  radial-gradient(circle at 70% 80%, rgba(133, 3, 239, 0.45), transparent 40%);
+  background-attachment: fixed;
+  background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+
+    padding: 20px;
+}
+
+#night-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+}
+
+body { 
+    background: transparent; 
+    font-family: 'Saira', sans-serif;
+    text-shadow:
+    0 0 3px #1101f7,
+    0 0 6px #06b8f8,
+    0 0 12px #05ffe6
+}
+
+
+#stars {
+    position: absolute;
+    inset: 0;
+}
+
+
+body::before {
+  position: fixed;
+  inset: -14%;
+  z-index: -5;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  opacity: var(--nebula-strength);
+  animation:
+    gradientMove 10s ease infinite;
+}
+
+.star {
+    position: absolute;
+
+    display: block;
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 4px rgba(255, 255, 255, 0.8),
+        0 0 8px rgba(162, 133, 222, 0.5);
+
+    animation:
+        star-twinkle var(--twinkle-duration) ease-in-out
+        var(--twinkle-delay) infinite alternate;
+}
+
+@keyframes star-twinkle {
+    from {
+        opacity: 0.25;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+}
+
+#meteors{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+#meteors {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.meteor {
+    position: absolute;
+
+    height: 2px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(150, 190, 255, 0.6),
+        white
+    );
+
+    box-shadow:
+        0 0 6px 1px rgba(170, 205, 255, 0.8),
+        0 0 15px 2px rgba(140, 110, 255, 0.5);
+
+    transform-origin: right center;
+
+    animation: meteor-fly var(--meteor-duration) linear forwards;
+}
+
+@keyframes meteor-fly {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(var(--meteor-angle));
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--meteor-distance-x), var(--meteor-distance-y))
+                   rotate(var(--meteor-angle));
+    }
+}
+
+@keyframes twinkle        { from { opacity: .4; } to { opacity: 1; } }
+@keyframes twinkle-strong { 0% { opacity: .25; } 45% { opacity: 1; } 65% { opacity: .55; } 100% { opacity: 1; } }
+
+
+article{
+    background:
+  radial-gradient(circle at 30% 20%, rgba(4, 16, 48, 0.3), transparent 60%),
+  radial-gradient(circle at 70% 80%, rgba(133, 3, 239, 0.45), transparent 40%),
+  #050010;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 5px solid rgba(191, 0, 249, 0.25);
+    
+}
+
+.page_button_group{
+     display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero {
+    display : flex;
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: visible;
+    border-radius: 20px;
+}
+
+.title_text{
+    text-shadow:
+    0 0 5px #1a01f7,
+    0 0 10px #0511ff,
+    0 0 20px #0511ff,
+    0 0 40px #0511ff,
+    0 0 80px #0511ff;
+
+    font-style: bold;
+    font-style: italic;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: white;
+    text-align: center;
+
+    background: rgba(2, 20, 86, 0.9);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.hidden {
+    display: none; 
+}
+
+.active {
+    display: block; 
+}
+
+.overlay{
+    position: absolute;
+    right: 2%;
+    top: 40%;
+    z-index: 10;
+
+    background: transparent;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.reminder_menu{
+    position: absolute;
+    right: 0;
+    top: 50%;
+    z-index: 10;
+
+    display: none;
+
+    background: white;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.reminders_button{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.options_menu{
+    position: relative;
+}
+
+dialog {
+    width: 90%;
+    max-width: 450px;
+    margin: auto;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.form_group{
+    display: flex;
+    flex-direction: column;
+}
+
+.form_buttons{
+    place-items: center;
+}
+
+.schedule {
+    max-width: 600px;
+    margin: auto;
+}
+
+.week-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.week-header h2 {
+    margin: 0;
+}
+
+.week-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 20px;
+}
+
+.display-date {
+    font-size: 80%;
+}
+
+
+.week-display
+{
+      display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 20px;
+}
+.display-date{
+    font-size: 80%;
+}
+
+.day {
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 2px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+}
+
+.day span {
+    font-size: 0.7rem;
+    color: gray;
+}
+
+.day strong {
+    font-size: 1.1rem;
+}
+
+.day.active {
+    display: flex;
+    color: white;
+}
+
+.day.active span {
+    color: white;
+}
+
+.daily-schedule {
+    max-width: 600px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+
+.schedule-heading {
+    margin-bottom: 20px;
+}
+
+.schedule-heading h2 {
+    margin-bottom: 5px;
+}
+
+.schedule-heading p {
+    color: rgb(0, 0, 0);
+    margin: 0;
+}
+
+.secondary{
+    z-index: 5;
+    background: #111B2D;
+    color: #38D9FF;
+    border: 1px solid rgba(56, 217, 255, 0.3);
+    
+}
+
+.week-scroll{
+    font-size: 30px;
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+}
+
+/*displaying reminders */
+#reminder-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Each reminder row */
+.reminder-item {
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+}
+
+/* Time on the left */
+.reminder-time {
+    padding-top: 27px;
+    text-align: center;
+    font-size: 1.25rem;
+    color: rgb(236, 227, 227);
+    width: 115%;
+    background:
+  radial-gradient(circle at 30% 20%, rgba(14, 15, 96, 0.3), transparent 70%),
+  radial-gradient(circle at 70% 80%, rgba(133, 3, 239, 0.45), transparent 60%),
+  #050010;
+  border-right: 2px solid rgba(240, 234, 234)
+}
+
+/* Displaying reminder card */
+.reminder-card {
+    position: relative;
+    padding: 24px;
+    border-radius: 12px;
+    background:
+  radial-gradient(circle at 30% 20%, rgba(14, 15, 96, 0.3), transparent 70%),
+  radial-gradient(circle at 70% 80%, rgba(133, 3, 239, 0.45), transparent 60%),
+  #050010;
+
+}
+
+/* Card title */
+.reminder-card h3 {
+    font-size: 1.5rem;
+    font-family: "Saira", sans-serif;
+
+    margin: 0 35px -16px 0;
+
+}
+
+/* Card description */
+.reminder-card p {
+    font-size: 0.85rem;
+    color: gray;
+    margin: 0;
+}
+
+/* Three-dot button */
+.reminder-options {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+}
+
+.reminder-options button {
+    padding: 4px 9px;
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+}
+
+.options-menu {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    min-width: 130px;
+
+    padding: 8px;
+    border-radius: 10px;
+    background: var(--pico-card-background-color);
+    border: 3px solid rgba(191, 0, 249, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.options-menu.active {
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    
+}
+
+.options-menu button {
+    width: 100%;
+    text-align: left;
+    margin: 0;
+}
+
+.date-picker-container {
+    position: relative;
+}
+
+.calendar-menu {
+    display: none;
+    position: absolute;
+
+     top: 120%;
+    left: 50%;
+    transform: translate(-50%, 0%);
+
+    place-items: center;
+    width: 400px;
+    padding: 15px;
+
+    background: rgb(0, 0, 0);
+    border: 3px solid #ddd;
+    border-radius: 12px;
+
+    z-index: 1000;
+}
+
+.calendar-menu.active {
+    display: block;
+    align-items: center;
+    place-items: center;
+
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.calendar-menu-title {
+    font-family:  "Pacifico", cursive;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 5px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 8px;
+    font-size: 19.5px;
+    font-weight: bold;
+    font-family: "Bungee", sans-serif;
+}
+
+.calendar-days button {
+    aspect-ratio: 1;
+    padding: 10px 10px;
+    font-size: 16px;
+    text-align: center;
+    align-items: center;
+    place-items: center;
+    background: rgb(6, 16, 49);
+}
+
+.calendar-day.selected {
+    background: #2684FF;
+    color: white;
+    border: 1px solid #38D9FF;
+    border-radius: 8px;
+
+    box-shadow: 0 0 12px rgba(56, 217, 255, 0.4);
+}
+
+.calendar-days button.selected {
+    background: #091d60;
+    color: rgb(116, 229, 218);
+}
+
+.calendar-move-button{
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 10px 10px;
+    font-size: 14px;
+}
+
+
+
+
+.time-picker {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    background: rgb(0, 0, 0);
+    border: 3px solid #ddd;
+}
+
+.time-picker.hidden{
+    display: none;
+}
+
+.time-column {
+    width: 65px;
+    height: 120px;
+    overflow-y: auto;
+
+    scroll-snap-type: y mandatory;
+    scroll-padding-block: 40px;
+
+    scrollbar-width: none;
+}
+
+.time-column::-webkit-scrollbar {
+    display: none;
+}
+
+.time-option,
+.time-spacer {
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.time-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    scroll-snap-align: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 32px;
+}
+
+.time-option.selected {
+    background: #0b1491;
+    color: rgb(183, 244, 248);
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+
+
+
+.daily-checklist {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+
+}
+
+.checklist-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px; 
+    align-items: center;
+    place-content: center;
+}
+
+.checklist-progress {
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 45px;
+    font-family: "Saira", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.task-progress{
+    -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+
+  width: 100%;
+  height: 30px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, rgba(12, 12, 27, 0.3), transparent 70%),
+  radial-gradient(circle at 70% 80%, rgba(133, 3, 239, 0.45), transparent 60%),#050010;
+  overflow: hidden;
+
+
+  border: 1px solid rgb(236, 227, 227)
+}
+
+#task-progress::-webkit-progress-bar {
+    background-color: radial-gradient(circle at 30% 20%, rgba(12, 12, 27, 0.3), transparent 70%),
+  radial-gradient(circle at 70% 80%, rgba(133, 3, 239, 0.45), transparent 60%),#050010;
+    border-radius: 20px;
+}
+
+#task-progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #d932f3,
+        #6366f1
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.4s ease;
+}
+
+#task-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #38bdf8, #6366f1);
+    border-radius: 20px;
+}
+
+
+.task-row {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.task-time {
+    padding-top: 30px;
+    padding-right: 10px;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    text-align: right;
+}
+
+.task-card {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    height: 100%;
+
+    background:
+  radial-gradient(circle at 30% 20%, rgba(14, 15, 96, 0.3), transparent 70%),
+  radial-gradient(circle at 70% 80%, rgba(133, 3, 239, 0.45), transparent 60%),
+  #050010;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.task-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.task-card.completed {
+    opacity: 0.6;
+}
+
+.task-card.completed h3 {
+    text-decoration: line-through;
+}
+
+.task-description {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 0;
+}
+
+.task_options_button{
+    padding-top: 10px;
+    margin-top: 15px;
+}
+
+.page_title{
+    font-size: 60px;
+    font-family: "Bungee", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.title_date{
+    font-size: 35px;
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+  font-style: normal;
+ 
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.progress-text{
+    font-size: 15px;
+    font-family: "Saira", sans-serif;
+    font-optical-sizing: auto;
+
+}
+
+.page_button{
+    width: 180px;
+    background: linear-gradient(135deg, #060653, #480cd4);
+    color: white;
+    border: 1px solid #38D9FF;
+    border-radius: 8px;
+    padding: 10px 20px;
+    box-shadow: 0 0 12px rgba(38, 132, 255, 0.25);
+    transition: 0.2s ease;
+}
+
+.page_button.active{
+    width: 180px;
+    background: linear-gradient(135deg, #b423ed, #2c0443);
+
+}
+
+.function_button{
+    background: transparent;
+    color: #38D9FF;
+    border: 3px solid rgba(5, 235, 248, 0.5);
+    border-radius: 8px;
+    padding: 10px 20px;
+
+}

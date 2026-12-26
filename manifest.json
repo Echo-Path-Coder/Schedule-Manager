@@ -1,0 +1,6 @@
+{
+  "name": "My Attempt at a schedule planner",
+  "short_name": "Schedule",
+  "start_url": "/",
+  "display": "standalone"
+}
