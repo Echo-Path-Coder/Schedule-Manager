@@ -40,7 +40,7 @@ html {
 }
 
 body { 
-   width: 100%;
+   width: 800px;
    height:40%;
     background: transparent; 
     font-family: 'Saira', sans-serif;
@@ -793,7 +793,7 @@ dialog::backdrop {
 }
 
 .page_button{
-    width: 120px;
+    width: 125px;
     background: linear-gradient(135deg, #060653, #480cd4);
     color: white;
     border: 1px solid #38D9FF;
