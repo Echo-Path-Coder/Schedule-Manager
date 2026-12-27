@@ -40,7 +40,7 @@ html {
 }
 
 body { 
-   width: 80%;
+   width: 90%;
    height:40%;
     background: transparent; 
     font-family: 'Saira', sans-serif;
@@ -764,7 +764,7 @@ dialog::backdrop {
 }
 
 .page_title{
-    font-size: 60px;
+    font-size: 50px;
     font-family: "Bungee", sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -793,7 +793,7 @@ dialog::backdrop {
 }
 
 .page_button{
-    width: 180px;
+    width: 120px;
     background: linear-gradient(135deg, #060653, #480cd4);
     color: white;
     border: 1px solid #38D9FF;
