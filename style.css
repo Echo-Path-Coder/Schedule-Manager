@@ -40,6 +40,8 @@ html {
 }
 
 body { 
+   width: 60%;
+   height:40%;
     background: transparent; 
     font-family: 'Saira', sans-serif;
     text-shadow:
